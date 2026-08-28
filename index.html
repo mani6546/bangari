@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Samanvitha! 🎉</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: 
+        linear-gradient(135deg, rgba(255, 117, 140, 0.75) 0%, rgba(255, 126, 179, 0.7) 50%, rgba(122, 252, 255, 0.65) 100%),
+        url('images/bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
+
+    /* Floating Music Control Button */
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 150;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 50px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #e60067;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.05);
+      background: #ffffff;
+    }
+
+    /* Floating Balloons */
+    .balloon {
+      position: fixed;
+      bottom: -100px;
+      width: 40px;
+      height: 55px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      opacity: 0.6;
+      animation: floatUp 8s infinite ease-in;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(-130vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* 3-Column Layout */
+    .hero-layout {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      width: 100%;
+      max-width: 1250px;
+    }
+
+    /* Main Container Card */
+    .card-container {
+      flex: 1.2;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 38px 28px;
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    /* Side Frames */
+    .image-showcase {
+      flex: 1;
+      max-width: 340px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image-frame {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      border-radius: 26px;
+      overflow: hidden;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-frame:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 20px;
+      display: block;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 16px;
+      background: #ffe3ec;
+      color: #e60067;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 50px;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      color: #2b2b2b;
+      margin-bottom: 6px;
+    }
+
+    h1 span {
+      background: linear-gradient(45deg, #e60067, #7b2cbf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nickname {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ff416c;
+      margin-bottom: 16px;
+    }
+
+    .message {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    /* Action Buttons */
+    .btn-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 14px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-photos {
+      background: linear-gradient(45deg, #ff758c, #ff7eb3);
+      color: white;
+      box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+    }
+
+    .btn-videos {
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+      color: white;
+      box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+    }
+
+    .celebrate-btn {
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(255, 65, 108, 0.35);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      position: relative;
+      background: #ffffff;
+      width: 100%;
+      max-width: 800px;
+      max-height: 85vh;
+      border-radius: 20px;
+      padding: 25px 20px;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 12px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.4rem;
+      color: #333;
+    }
+
+    .close-btn {
+      background: #eee;
+      border: none;
+      font-size: 1.5rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .close-btn:hover {
+      background: #ddd;
+    }
+
+    /* Photo Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      background: #f4f4f4;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Single Image Viewer */
+    .fullscreen-viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 300;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      cursor: pointer;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .fullscreen-viewer img {
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform: scale(0.95);
+    }
+
+    .fullscreen-viewer.active img {
+      transform: scale(1);
+    }
+
+    .viewer-hint {
+      margin-top: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* Video List */
+    .video-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .video-card {
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .video-card video {
+      width: 100%;
+      display: block;
+      max-height: 380px;
+    }
+
+    /* Canvas Confetti */
+    canvas#confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1000px) {
+      .hero-layout {
+        flex-direction: column;
+        gap: 25px;
+      }
+      .image-showcase {
+        order: 2;
+      }
+      .card-container {
+        order: 1;
+      }
+      .image-frame {
+        height: 360px;
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button id="musicToggleBtn" class="music-btn" onclick="toggleMusic(event)">
+    🎵 Play Song
+  </button>
+
+  <canvas id="confetti"></canvas>
+
+  <div class="hero-layout">
+    <div class="image-showcase">
+      <div class="image-frame" onclick="openSingleImage('images/9.jpg')">
+        <img src="images/9.jpg" alt="Samanvitha Photo 1" />
+      </div>
+    </div>
+
+    <div class="card-container">
+      <div class="tag">Special Birthday Wishes</div>
+      <h1>Happy Birthday <span>Samanvitha!</span> 🌸</h1>
+      <div class="nickname">Thuddu ✨</div>
+      
+      <p class="message">
+        Wishing you endless smiles, joy, and beautiful memories on your special day! 🎂
+      </p>
+
+      <div class="btn-container">
+        <button class="btn btn-photos" onclick="openModal('photosModal')">
+          📸 View Thuddu's Photos
+        </button>
+        <button class="btn btn-videos" onclick="openModal('videosModal')">
+          🎬 Watch Videos
+        </button>
+        <button class="btn celebrate-btn" onclick="celebrate()">
+          🎉 Click for Birthday Magic!
+        </button>
+      </div>
+    </div>
+
+    <div class="image-showcase">
+      <div class="image-frame" onclick="openSingleImage('images/52.jpg')">
+        <img src="images/52.jpg" alt="Samanvitha Photo 2" />
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="photosModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📸 Samanvitha's Album</h2>
+        <button class="close-btn" onclick="closeModal('photosModal')">&times;</button>
+      </div>
+      <div class="gallery-grid" id="photoContainer"></div>
+    </div>
+  </div>
+
+  <div class="fullscreen-viewer" id="singleImageViewer" onclick="closeSingleImage()">
+    <img id="fullImage" src="" alt="Full view" />
+    <span class="viewer-hint">👈 Click anywhere to go back to all images</span>
+  </div>
+
+  <div class="modal" id="videosModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🎬 Video Memories</h2>
+        <button class="close-btn" onclick="closeModal('videosModal')">&times;</button>
+      </div>
+      <div class="video-grid" id="videoContainer"></div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+    <source src="song.mp3" type="audio/mpeg" />
+    <source src="song.MP3" type="audio/mpeg" />
+    <source src="audio/song.mp3" type="audio/mpeg" />
+    <source src="audio/song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    // ========================================================
+    // 1. ROBUST AUDIO ENGINE (Plays on Load or First Interaction)
+    // ========================================================
+    const audio = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicToggleBtn');
+    let isPlaying = false;
+
+    function startPlayback() {
+      if (isPlaying) return;
+      audio.volume = 0.6;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isPlaying = true;
+          musicBtn.innerHTML = '🔊 Music: On';
+        }).catch(() => {
+          musicBtn.innerHTML = '🎵 Click To Play Song';
+        });
+      }
+    }
+
+    function toggleMusic(e) {
+      if (e) e.stopPropagation();
+      if (audio.paused) {
+        audio.play().then(() => {
+          isPlaying = true;
+          musicBtn.innerHTML = '🔊 Music: On';
+        }).catch(err => {
+          console.warn("Playback error:", err);
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        musicBtn.innerHTML = '🔇 Music: Off';
+      }
+    }
+
+    // Try immediately on page ready
+    window.addEventListener('load', () => {
+      startPlayback();
+    });
+
+    // Guaranteed fallback: Start when clicking anywhere on screen
+    function triggerAudioOnInteraction() {
+      if (!isPlaying) {
+        startPlayback();
+      }
+    }
+    document.addEventListener('click', triggerAudioOnInteraction, { once: true });
+    document.addEventListener('touchstart', triggerAudioOnInteraction, { once: true });
+
+    // ========================================================
+    // 2. PHOTO & VIDEO ASSETS
+    // ========================================================
+    const photoList = [
+      "images/1.jpg","images/2.jpg","images/3.jpg","images/4.jpg","images/5.jpg",
+      "images/6.jpg","images/7.jpg","images/8.jpg","images/9.jpg","images/10.jpg",
+      "images/11.jpg","images/12.jpg","images/13.jpg","images/14.jpg","images/15.jpg",
+      "images/16.jpg","images/17.jpg","images/18.jpg","images/19.jpg","images/20.jpg",
+      "images/21.jpg","images/22.jpg","images/23.jpg","images/24.jpg","images/25.jpg",
+      "images/26.jpg","images/27.jpg","images/28.jpg","images/29.jpg","images/30.jpg",
+      "images/31.jpg","images/32.jpg","images/33.jpg","images/34.jpg","images/35.jpg",
+      "images/36.jpg","images/37.jpg","images/38.jpg","images/39.jpg","images/40.jpg",
+      "images/41.jpg","images/42.jpg","images/43.jpg","images/44.jpg","images/46.jpg",
+      "images/47.jpg","images/48.jpg","images/49.jpg","images/50.jpg"
+    ];
+    
+    const videoList = [
+      "videos/v1.mp4", "videos/v2.mp4", "videos/v3.mp4", "videos/v4.mp4",
+      "videos/v5.mp4", "videos/v6.mp4", "videos/v7.mp4", "videos/v8.mp4"
+    ];
+
+    const photoContainer = document.getElementById('photoContainer');
+    photoList.forEach(src => {
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+      item.onclick = () => openSingleImage(src);
+      item.innerHTML = `<img src="${src}" alt="Memory" loading="lazy" onerror="this.parentElement.style.display='none'" />`;
+      photoContainer.appendChild(item);
+    });
+
+    const videoContainer = document.getElementById('videoContainer');
+    videoList.forEach(src => {
+      const card = document.createElement('div');
+      card.className = 'video-card';
+      card.innerHTML = `
+        <video controls playsinline>
+          <source src="${src}" type="video/mp4" />
+          Your browser does not support this video.
+        </video>
+      `;
+      videoContainer.appendChild(card);
+    });
+
+    // ========================================================
+    // 3. FULLSCREEN VIEWER & POPUP MODALS
+    // ========================================================
+    function openSingleImage(src) {
+      const viewer = document.getElementById('singleImageViewer');
+      const img = document.getElementById('fullImage');
+      img.src = src;
+      viewer.style.display = 'flex';
+      setTimeout(() => viewer.classList.add('active'), 10);
+    }
+
+    function closeSingleImage() {
+      const viewer = document.getElementById('singleImageViewer');
+      viewer.classList.remove('active');
+      viewer.style.display = 'none';
+      document.getElementById('fullImage').src = '';
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+      if (id === 'videosModal') audio.volume = 0.2;
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.style.display = 'none';
+      const videos = modal.querySelectorAll('video');
+      videos.forEach(v => v.pause());
+      if (id === 'videosModal') audio.volume = 0.6;
+    }
+
+    window.onclick = function(event) {
+      if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+        const videos = event.target.querySelectorAll('video');
+        videos.forEach(v => v.pause());
+        audio.volume = 0.6;
+      }
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSingleImage();
+        closeModal('photosModal');
+        closeModal('videosModal');
+      }
+    });
+
+    // ========================================================
+    // 4. FLOATING BALLOONS & CONFETTI ENGINE
+    // ========================================================
+    const colors = ['#ff4d6d', '#590d22', '#80ffdb', '#ffd166', '#a2d2ff'];
+    for (let i = 0; i < 15; i++) {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      balloon.style.left = `${Math.random() * 100}vw`;
+      balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.animationDelay = `${Math.random() * 5}s`;
+      balloon.style.animationDuration = `${6 + Math.random() * 6}s`;
+      document.body.appendChild(balloon);
+    }
+
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let pieces = [];
+    let isConfettiActive = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function createPiece() {
+      return {
+        x: Math.random() * canvas.width,
+        y: -20,
+        size: Math.random() * 8 + 6,
+        color: ['#ff4b2b', '#ff416c', '#ffd166', '#06d6a0', '#118ab2', '#a2d2ff'][Math.floor(Math.random() * 6)],
+        speed: Math.random() * 4 + 3,
+        angle: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 5
+      };
+    }
+
+    function renderConfetti() {
+      if (!isConfettiActive && pieces.length === 0) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (isConfettiActive && pieces.length < 160) {
+        pieces.push(createPiece());
+      }
+
+      for (let i = 0; i < pieces.length; i++) {
+        const p = pieces[i];
+        p.y += p.speed;
+        p.angle += p.rotationSpeed;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+
+        if (p.y > canvas.height) {
+          pieces.splice(i, 1);
+          i--;
+        }
+      }
+      requestAnimationFrame(renderConfetti);
+    }
+
+    function celebrate() {
+      isConfettiActive = true;
+      renderConfetti();
+      startPlayback();
+      setTimeout(() => { isConfettiActive = false; }, 5000);
+    }
+  </script>
+</body>
+</html>
